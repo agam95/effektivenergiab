@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Effektiv Energi AB – Värmepumpar & Bergvärme Stockholm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --stone: #1C1A16;
+    --stone-mid: #3A3830;
+    --stone-light: #6B6860;
+    --cream: #F5F2ED;
+    --cream-dark: #EAE6DF;
+    --accent: #C4752A;
+    --accent-light: #E8A85A;
+    --accent-pale: #F9EFE3;
+    --white: #FFFFFF;
+    --nav-h: 96px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--stone);
+    background: var(--cream);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'DM Serif Display', serif;
+    line-height: 1.15;
+    font-weight: 400;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    background: rgba(245, 242, 237, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(28, 26, 22, 0.08);
+    display: flex; align-items: center;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .logo svg {
+    display: block;
+    height: 72px;
+    width: auto;
+    max-width: 100%;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--stone-light);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--stone); }
+  .nav-cta {
+    background: var(--stone); color: var(--white);
+    padding: .55rem 1.4rem; border-radius: 100px;
+    font-size: .875rem; font-weight: 500;
+    text-decoration: none; transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding-top: var(--nav-h);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1200px; margin: 0 auto;
+    align-items: center;
+    gap: 4rem;
+    padding-left: 2rem; padding-right: 2rem;
+  }
+  .hero-text { padding: 4rem 0; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-pale);
+    color: var(--accent);
+    font-size: 0.8rem; font-weight: 500;
+    padding: .35rem 1rem; border-radius: 100px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(196, 117, 42, 0.2);
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    color: var(--stone);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-lead {
+    font-size: 1.1rem;
+    color: var(--stone-light);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+    padding: .85rem 2rem; border-radius: 100px;
+    font-size: .95rem; font-weight: 500;
+    text-decoration: none; transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #b0681f; transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--stone); font-size: .9rem; font-weight: 500;
+    text-decoration: none; display: flex; align-items: center; gap: 6px;
+    transition: gap .2s;
+  }
+  .btn-ghost:hover { gap: 10px; }
+  .btn-ghost::after { content: '→'; }
+
+  .hero-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-card-bg {
+    width: 100%; aspect-ratio: 4/5;
+    background: linear-gradient(145deg, var(--stone) 0%, #2E2B24 100%);
+    border-radius: 24px;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem;
+  }
+  .hero-card-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 20%, rgba(196, 117, 42, 0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(196, 117, 42, 0.1) 0%, transparent 60%);
+  }
+  .hero-card-icon {
+    position: absolute; top: 2rem; left: 2rem;
+    width: 56px; height: 56px;
+    background: rgba(196, 117, 42, 0.2);
+    border: 1px solid rgba(196, 117, 42, 0.3);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-card-icon svg { width: 28px; height: 28px; stroke: var(--accent-light); fill: none; stroke-width: 1.5; }
+  .hero-stat-row {
+    display: flex; gap: 1.5rem; margin-bottom: 1.5rem; position: relative; z-index: 1;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--white);
+    display: block; line-height: 1;
+  }
+  .hero-stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+  .hero-card-divider {
+    border: none; border-top: 1px solid rgba(255,255,255,0.1);
+    margin: 0 0 1.25rem; position: relative; z-index: 1;
+  }
+  .hero-card-text { position: relative; z-index: 1; }
+  .hero-card-text p { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+  .hero-card-text strong { color: white; display: block; font-size: 1rem; font-weight: 500; margin-bottom: .25rem; }
+
+  .trust-strip {
+    display: flex; gap: 2.5rem; margin-top: 3rem; align-items: center; flex-wrap: wrap;
+  }
+  .trust-item { display: flex; align-items: center; gap: 8px; color: var(--stone-light); font-size: 0.85rem; }
+  .trust-item svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 2; flex-shrink: 0; }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: var(--stone); margin-bottom: 1.25rem;
+  }
+  .section-lead {
+    font-size: 1.05rem; color: var(--stone-light);
+    max-width: 560px; margin-bottom: 3rem; line-height: 1.75;
+  }
+
+  /* ─── SERVICES ─── */
+  .services-bg { background: var(--stone); }
+  .services-bg .section-label { color: var(--accent-light); }
+  .services-bg .section-title { color: var(--white); }
+  .services-bg .section-lead { color: rgba(255,255,255,0.55); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .service-card {
+    background: var(--stone);
+    padding: 2.25rem 2rem;
+    transition: background .2s;
+    cursor: default;
+  }
+  .service-card:hover { background: #252319; }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: rgba(196, 117, 42, 0.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .service-icon svg { width: 24px; height: 24px; stroke: var(--accent-light); fill: none; stroke-width: 1.5; }
+  .service-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem; color: var(--white);
+    margin-bottom: .6rem;
+  }
+  .service-desc { font-size: 0.875rem; color: rgba(255,255,255,0.45); line-height: 1.65; }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 1rem; font-size: .825rem; font-weight: 500;
+    color: var(--accent-light); text-decoration: none;
+    transition: gap .2s;
+  }
+  .service-link:hover { gap: 10px; }
+  .service-link::after { content: '→'; }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img-box {
+    width: 100%; aspect-ratio: 4/5;
+    background: var(--cream-dark);
+    border-radius: 20px; overflow: hidden; position: relative;
+  }
+  .about-img-box::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(28,26,22,0.6));
+  }
+  .about-img-pattern {
+    width: 100%; height: 100%;
+    background-image:
+      radial-gradient(circle at 30% 30%, rgba(196,117,42,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(196,117,42,0.08) 0%, transparent 50%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-img-pattern svg { width: 120px; height: 120px; opacity: 0.2; stroke: var(--accent); fill: none; stroke-width: 0.8; }
+  .about-badge-float {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    background: white; border-radius: 14px; padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    width: calc(100% - 4rem); z-index: 2;
+  }
+  .about-badge-icon {
+    width: 40px; height: 40px; background: var(--accent-pale); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .about-badge-icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+  .about-badge-text strong { display: block; font-size: .9rem; color: var(--stone); font-weight: 500; }
+  .about-badge-text span { font-size: .78rem; color: var(--stone-light); }
+  .about-acc-corner {
+    position: absolute; top: -1rem; right: -1rem;
+    width: 72px; height: 72px;
+    background: var(--accent);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .about-acc-corner span:first-child { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: white; line-height: 1; }
+  .about-acc-corner span:last-child { font-size: 0.55rem; color: rgba(255,255,255,0.8); text-align: center; }
+
+  /* ─── PROCESS ─── */
+  .process-bg { background: var(--cream-dark); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
+  .step { position: relative; }
+  .step-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem; color: var(--accent); opacity: 0.25;
+    line-height: 1; margin-bottom: .75rem;
+  }
+  .step-line {
+    position: absolute; top: 1.5rem; left: calc(50% + 1rem);
+    width: calc(100% - 1rem); height: 1px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    opacity: 0.2;
+  }
+  .step:last-child .step-line { display: none; }
+  .step-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: .5rem; }
+  .step-text { font-size: .875rem; color: var(--stone-light); line-height: 1.65; }
+
+  /* ─── REVIEWS ─── */
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .review-card {
+    background: var(--white); border-radius: 16px; padding: 2rem;
+    border: 1px solid var(--cream-dark);
+  }
+  .review-stars { color: var(--accent); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .review-text { font-size: .925rem; color: var(--stone-light); line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+  .review-author { font-size: .85rem; font-weight: 500; color: var(--stone); }
+
+  /* ─── BRANDS ─── */
+  .brands { background: var(--white); }
+  .brands-label { text-align: center; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--stone-light); margin-bottom: 2rem; }
+  .brands-row { display: flex; gap: 3rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .brand-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem; color: var(--cream-dark);
+    filter: grayscale(1); opacity: 0.5;
+    transition: opacity .2s;
+    cursor: default;
+  }
+  .brand-name:hover { opacity: 0.8; }
+
+  /* ─── FINANCING ─── */
+  .financing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .fin-card {
+    background: var(--accent-pale); border-radius: 20px; padding: 2.5rem;
+    border: 1px solid rgba(196, 117, 42, 0.15);
+  }
+  .fin-card h3 { font-size: 1.5rem; margin-bottom: .75rem; }
+  .fin-card p { color: var(--stone-light); line-height: 1.7; margin-bottom: 1.5rem; }
+  .fin-features { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+  .fin-features li { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--stone-light); }
+  .fin-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+  /* ─── CONTACT ─── */
+  .contact-bg { background: var(--stone); }
+  .contact-bg .section-label { color: var(--accent-light); }
+  .contact-bg .section-title { color: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-info { padding-top: 1rem; }
+  .contact-method {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .c-icon {
+    width: 44px; height: 44px; background: rgba(196,117,42,0.15);
+    border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .c-icon svg { width: 20px; height: 20px; stroke: var(--accent-light); fill: none; stroke-width: 1.8; }
+  .c-label { font-size: .78rem; color: rgba(255,255,255,.4); margin-bottom: .2rem; }
+  .c-value { color: var(--white); font-size: .95rem; font-weight: 500; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field { display: flex; flex-direction: column; gap: .4rem; }
+  .form-field label { font-size: .8rem; color: rgba(255,255,255,.5); }
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: .75rem 1rem;
+    color: white; font-family: 'DM Sans', sans-serif; font-size: .9rem;
+    outline: none; transition: border .2s; width: 100%;
+    -webkit-appearance: none;
+  }
+  .form-field input::placeholder,
+  .form-field textarea::placeholder { color: rgba(255,255,255,0.2); }
+  .form-field input:focus,
+  .form-field textarea:focus,
+  .form-field select:focus { border-color: rgba(196,117,42,0.6); }
+  .form-field textarea { resize: vertical; min-height: 100px; }
+  .form-field select option { background: var(--stone); color: white; }
+  .btn-form {
+    background: var(--accent); color: white; border: none;
+    padding: .9rem 2rem; border-radius: 100px; font-size: .95rem; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background .2s; align-self: flex-start;
+  }
+  .btn-form:hover { background: #b0681f; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #141310; padding: 2.5rem 2rem;
+    display: flex; align-items: center; justify-content: center;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .footer-inner {
+    max-width: 1200px; width: 100%;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy { font-size: .8rem; color: rgba(255,255,255,0.25); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: .8rem; color: rgba(255,255,255,0.3); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.6); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    :root { --nav-h: 84px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .financing-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .nav-inner { padding: 0 1rem; gap: 1rem; }
+    .logo svg { height: 58px; }
+    .nav-links { display: none; }
+    .nav-cta { padding: .5rem 1rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .steps { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo" aria-label="Effektiv Energi AB">
+      <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+        <path d="M128 23L111 55H160L141 23L136 34L128 23Z" fill="#C4752A"/>
+        <text x="140" y="76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#FFC300">Bergvärme Stockholm</text>
+        <text x="140" y="104" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#1C1A16">Effektiv Energi AB</text>
+        <text x="140" y="127" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#6B6860">www.effektivenergi.nu</text>
+        <rect x="82" y="133" width="116" height="3" rx="1.5" fill="#C4752A"/>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tjanster">Tjänster</a></li>
+      <li><a href="#om-oss">Om oss</a></li>
+      <li><a href="#process">Hur det går till</a></li>
+      <li><a href="#finansiering">Finansiering</a></li>
+      <li><a href="#recensioner">Recensioner</a></li>
+    </ul>
+    <a href="#kontakt" class="nav-cta">Få offert</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1200px;margin:0 auto">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">Stockholms ledande bergvärmespecialist</div>
+      <h1>Värm ditt hem <em>smartare</em> och billigare</h1>
+      <p class="hero-lead">Vi installerar bergvärme och värmepumpar i Stockholm med över 25 års erfarenhet. Sänk dina energikostnader med upp till 80 %.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn-primary">Boka kostnadsfritt möte</a>
+        <a href="#tjanster" class="btn-ghost">Se våra tjänster</a>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Certifierade installatörer
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Snabba leveranser
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24"><path d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Förmånlig finansiering
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-bg">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div class="hero-stat-row">
+          <div class="hero-stat">
+            <span class="hero-stat-num">25+</span>
+            <span class="hero-stat-label">Års erfarenhet</span>
+          </div>
+          <div class="hero-stat" style="border-left:1px solid rgba(255,255,255,.1);padding-left:1.5rem">
+            <span class="hero-stat-num">80%</span>
+            <span class="hero-stat-label">Energibesparing</span>
+          </div>
+          <div class="hero-stat" style="border-left:1px solid rgba(255,255,255,.1);padding-left:1.5rem">
+            <span class="hero-stat-num">★ 5.0</span>
+            <span class="hero-stat-label">Kundbetyg</span>
+          </div>
+        </div>
+        <hr class="hero-card-divider">
+        <div class="hero-card-text">
+          <strong>Bergvärme — den smartaste uppvärmningen</strong>
+          <p>Lagrad solenergi ur bergrunden. Obegränsad, klimatsmart och lönsam i 20–25 år.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BRANDS -->
+<section class="brands" style="padding:2.5rem 2rem">
+  <div class="container">
+    <p class="brands-label">Vi arbetar med marknadens ledande märken</p>
+    <div class="brands-row">
+      <span class="brand-name">IVT</span>
+      <span class="brand-name">NIBE</span>
+      <span class="brand-name">Bosch</span>
+      <span class="brand-name">Viessmann</span>
+      <span class="brand-name">CTC</span>
+      <span class="brand-name">Autoterm</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-bg" id="tjanster">
+  <div class="container">
+    <div class="section-label">Våra tjänster</div>
+    <h2 class="section-title" style="color:white">Allt du behöver för ett <em style="font-style:italic;color:var(--accent-light)">energieffektivt</em> hem</h2>
+    <p class="section-lead">Vi erbjuder kompletta lösningar — från installation och service till energioptimering och solceller.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <div class="service-name">Bergvärme</div>
+        <p class="service-desc">Installation och byten av bergvärmesystem. Sänk energikostnaderna med upp till 80 % med ett borrhål på 150–250 meter.</p>
+        <a href="#kontakt" class="service-link">Läs mer</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <div class="service-name">Luftvärmepump</div>
+        <p class="service-desc">Effektiv luft-till-luft och luft-till-vatten lösningar för villor, gäststugor och fritidshus. Bra komplement eller eget system.</p>
+        <a href="#kontakt" class="service-link">Läs mer</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </div>
+        <div class="service-name">Solceller</div>
+        <p class="service-desc">Producera egen el med solceller. Återbetalningstid ca 12–15 år och sedan ren gratis energi från solen.</p>
+        <a href="#kontakt" class="service-link">Läs mer</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="service-name">Service & underhåll</div>
+        <p class="service-desc">Löpande service och felsökning på alla märken och modeller. Tillgängliga även på kvällar för akuta problem.</p>
+        <a href="#kontakt" class="service-link">Läs mer</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div class="service-name">Konvertering från el</div>
+        <p class="service-desc">Byt från direktverkande el till ett vattenburet värmesystem. Stora besparingar varje månad.</p>
+        <a href="#kontakt" class="service-link">Läs mer</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div class="service-name">Energioptimering</div>
+        <p class="service-desc">Konsultation och optimering av energisystem för villor, bostadsrättsföreningar och konferensanläggningar.</p>
+        <a href="#kontakt" class="service-link">Läs mer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="om-oss">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-box">
+          <div class="about-img-pattern">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="80" stroke-width="0.5"/>
+              <circle cx="100" cy="100" r="60" stroke-width="0.5"/>
+              <circle cx="100" cy="100" r="40" stroke-width="0.5"/>
+              <line x1="20" y1="100" x2="180" y2="100" stroke-width="0.5"/>
+              <line x1="100" y1="20" x2="100" y2="180" stroke-width="0.5"/>
+              <line x1="43" y1="43" x2="157" y2="157" stroke-width="0.5"/>
+              <line x1="157" y1="43" x2="43" y2="157" stroke-width="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="about-badge-float">
+          <div class="about-badge-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+          </div>
+          <div class="about-badge-text">
+            <strong>Bisnode kreditvärderat</strong>
+            <span>Certifierat och tryggt företag</span>
+          </div>
+        </div>
+        <div class="about-acc-corner">
+          <span>25+</span>
+          <span>ÅRS<br>ERF.</span>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Om oss</div>
+        <h2 class="section-title">Gerhard & Kristina — dina värmepumpsexperter</h2>
+        <p style="color:var(--stone-light);line-height:1.8;margin-bottom:1.5rem">Effektiv Energi AB är ett familjedrivet företag med hjärtat i Stockholm. Sedan starten har vi hjälpt hundratals hushåll och bostadsrättsföreningar att byta till smartare, billigare och grönare uppvärmning.</p>
+        <p style="color:var(--stone-light);line-height:1.8;margin-bottom:2rem">Vi tror på personlig service, ärlighet och att alltid leverera mer än förväntat — ibland till och med sent på kvällen om situationen kräver det.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+          <div style="background:var(--cream-dark);border-radius:14px;padding:1.25rem">
+            <div style="font-family:'DM Serif Display',serif;font-size:1.75rem;color:var(--accent)">500+</div>
+            <div style="font-size:.85rem;color:var(--stone-light)">Nöjda kunder i Stockholm</div>
+          </div>
+          <div style="background:var(--cream-dark);border-radius:14px;padding:1.25rem">
+            <div style="font-family:'DM Serif Display',serif;font-size:1.75rem;color:var(--accent)">20–25 år</div>
+            <div style="font-size:.85rem;color:var(--stone-light)">Livslängd på pumpen</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-bg" id="process">
+  <div class="container">
+    <div class="section-label">Hur det går till</div>
+    <h2 class="section-title">Bergvärme i fyra steg</h2>
+    <p class="section-lead">Från första kontakten till färdig installation tar det vanligtvis bara några veckor.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-line"></div>
+        <div class="step-num">01</div>
+        <div class="step-title">Kostnadsfritt möte</div>
+        <p class="step-text">Vi besöker er fastighet, bedömer förutsättningarna och tar fram ett skräddarsytt förslag utan kostnad.</p>
+      </div>
+      <div class="step">
+        <div class="step-line"></div>
+        <div class="step-num">02</div>
+        <div class="step-title">Borrning</div>
+        <p class="step-text">Vi borrar ett energihål på 150–250 meter djup, anpassat efter fastighetens energibehov.</p>
+      </div>
+      <div class="step">
+        <div class="step-line"></div>
+        <div class="step-num">03</div>
+        <div class="step-title">Installation</div>
+        <p class="step-text">Värmepumpen installeras i huset och kopplas till befintligt värmesystem. Normalt klart på 1–2 dagar.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Driftsättning</div>
+        <p class="step-text">Vi driftsätter, optimerar inställningarna och lär er systemet. Service och support alltid nära till hands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="recensioner">
+  <div class="container">
+    <div class="section-label">Vad kunderna säger</div>
+    <h2 class="section-title">Äkta omdömen från nöjda kunder</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Ville bara passa på att tacka för att ni löste vårt problem både snabbt och smärtfritt! Bra service och dessutom är ni trevliga!"</p>
+        <div class="review-author">Fam. Clemensson</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Otroligt bra service! Gerhard jobbade till 23.00 för att kompensera strulet från transportbolaget. Så galet nöjd med deras insats!"</p>
+        <div class="review-author">Calle Claesson</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Trevlig och kunnig! Har fått kanonbra hjälp och råd — snabba i respons och djup i kunskap. Kan varmt rekommendera dem!"</p>
+        <div class="review-author">Nöjd kund i Täby</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Det har nu gått en vecka sedan ni installerade den nya kompressorenheten. Sedan dess har alla funktioner arbetat utan störning. Mycket professionellt utfört!"</p>
+        <div class="review-author">Nöjda kunder på Lidingö</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Har bara positiva omdömen om Gerhard och Kristina! Bra bemötande, seriöst och kompetent. Rekommenderar verkligen detta företag."</p>
+        <div class="review-author">Nöjd kund i Sollentuna</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Många stora tack för bergvärmesinstallationen! Som kan allt. Som är en superfixare och som alltid är glad och säger 'det fixar vi' — och sen gör det."</p>
+        <div class="review-author">Jättenöjd kund i Uppsala</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCING -->
+<section id="finansiering" style="background:var(--white)">
+  <div class="container">
+    <div class="financing-grid">
+      <div>
+        <div class="section-label">Finansiering</div>
+        <h2 class="section-title">Energilånet — investera utan att belasta kassan</h2>
+        <p style="color:var(--stone-light);line-height:1.8;margin-bottom:2rem">Med ett energilån kan du investera i bergvärme eller annan energibesparande teknik direkt — och betala tillbaka med de besparingar du gör på elräkningen.</p>
+        <a href="#kontakt" class="btn-primary">Fråga om finansiering</a>
+      </div>
+      <div class="fin-card">
+        <h3>Fördelar med energilån</h3>
+        <p>Speciellt utformat för energieffektiviserande investeringar med förmånliga villkor.</p>
+        <ul class="fin-features">
+          <li>Låga månadskostnader anpassade efter era besparingar</li>
+          <li>Ingen kontantinsats krävs</li>
+          <li>Gäller för bergvärme, solceller och konverteringar</li>
+          <li>Höjer fastighetens värde direkt</li>
+          <li>Investeringen lönar sig ofta från dag ett</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-bg" id="kontakt">
+  <div class="container">
+    <div class="section-label">Kontakta oss</div>
+    <h2 class="section-title" style="color:white;margin-bottom:3rem">Få ert kostnadsfria förslag</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-method">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          <div>
+            <div class="c-label">Telefon</div>
+            <div class="c-value"><a href="tel:0859118400" style="color:white;text-decoration:none">08-591 184 00</a></div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <div class="c-label">E-post</div>
+            <div class="c-value"><a href="mailto:gerhard@effektivenergi.nu" style="color:white;text-decoration:none">gerhard@effektivenergi.nu</a></div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <div class="c-label">Verksamhetsområde</div>
+            <div class="c-value">Stockholm & norra Stor-Stockholm</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:1.5rem">
+          <div style="color:rgba(255,255,255,.5);font-size:.8rem;margin-bottom:.75rem">Ring direkt</div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap">
+            <a href="tel:0702744796" style="background:rgba(255,255,255,0.08);color:white;text-decoration:none;padding:.6rem 1.2rem;border-radius:100px;font-size:.875rem;border:1px solid rgba(255,255,255,0.1)">Gerhard →</a>
+            <a href="tel:0706835560" style="background:rgba(255,255,255,0.08);color:white;text-decoration:none;padding:.6rem 1.2rem;border-radius:100px;font-size:.875rem;border:1px solid rgba(255,255,255,0.1)">Kristina →</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Förnamn</label>
+            <input type="text" placeholder="Erik">
+          </div>
+          <div class="form-field">
+            <label>Efternamn</label>
+            <input type="text" placeholder="Lindström">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>E-post</label>
+          <input type="email" placeholder="erik@exempel.se">
+        </div>
+        <div class="form-field">
+          <label>Telefon</label>
+          <input type="tel" placeholder="070-000 00 00">
+        </div>
+        <div class="form-field">
+          <label>Vad är du intresserad av?</label>
+          <select>
+            <option value="">Välj tjänst...</option>
+            <option>Bergvärme – ny installation</option>
+            <option>Bergvärme – byte</option>
+            <option>Luftvärmepump</option>
+            <option>Frånluftsvärmepump</option>
+            <option>Solceller</option>
+            <option>Konvertering från el</option>
+            <option>Service / underhåll</option>
+            <option>Energioptimering</option>
+            <option>Övrigt</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Meddelande</label>
+          <textarea placeholder="Beskriv er fastighet och vad ni funderar på..."></textarea>
+        </div>
+        <button class="btn-form">Skicka förfrågan →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-copy">© 2025 Effektiv Energi Stockholm AB. Alla rättigheter förbehållna.</span>
+    <div class="footer-links">
+      <a href="#tjanster">Tjänster</a>
+      <a href="#om-oss">Om oss</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="mailto:gerhard@effektivenergi.nu">E-post</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
